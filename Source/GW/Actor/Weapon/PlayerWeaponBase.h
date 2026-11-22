@@ -4,7 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
-#include "WeaponBase.generated.h"
+#include "PlayerWeaponBase.generated.h"
 
 DECLARE_DELEGATE(FWeaponSkillDelegate) 
 
@@ -24,12 +24,12 @@ public:
 }; 
 
 UCLASS()
-class GW_API AWeaponBase : public AActor
+class GW_API APlayerWeaponBase : public AActor
 {
 	GENERATED_BODY()
 	
 public:	
-	AWeaponBase();
+	APlayerWeaponBase();
 	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaTime) override;
 

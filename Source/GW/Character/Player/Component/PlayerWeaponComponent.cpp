@@ -6,7 +6,7 @@
 #include "EnhancedInputComponent.h" 
 #include "../../../Utility/EnumUtility.h" 
 
-#include "../../../Actor/Weapon/WeaponBase.h" 
+#include "../../../Actor/Weapon/PlayerWeaponBase.h" 
 
 #include "../MainPlayer.h" 
 #include "PlayerSkillComponent.h" 
@@ -29,13 +29,14 @@ void UPlayerWeaponComponent::BeginPlay()
 
 	for (int i = 0; i < WeaponClass_List.Num(); i++)
 	{ 
-		auto Weapon = GetWorld()->SpawnActor<AWeaponBase>(WeaponClass_List[i]); 
+		auto Weapon = GetWorld()->SpawnActor<APlayerWeaponBase>(WeaponClass_List[i]); 
 		Weapon->SetPlayer(Player); 
 
 		WeaponObject_List.Add(Weapon); 
 	} 
 
 	CurrentWeapon = WeaponObject_List[0]; 
+	CurrentWeapon->AttachToComponent(Player->GetMesh(), FAttachmentTransformRules::SnapToTargetIncludingScale, TEXT("HandR_Socket")); 
 }
 
 void UPlayerWeaponComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
@@ -51,7 +52,9 @@ void UPlayerWeaponComponent::InputSetup(UEnhancedInputComponent* EIC)
 	EIC->BindAction(BasicIA_List[int(EWeaponActionType::BasicSkill)], ETriggerEvent::Started, this, &UPlayerWeaponComponent::OnWeaponBasicSkillStart);
 	EIC->BindAction(BasicIA_List[int(EWeaponActionType::BasicSkill)], ETriggerEvent::Canceled, this, &UPlayerWeaponComponent::OnWeaponBasicSkillEnd);
 	EIC->BindAction(BasicIA_List[int(EWeaponActionType::BasicSkill)], ETriggerEvent::Completed, this, &UPlayerWeaponComponent::OnWeaponBasicSkillEnd);
+	
 	EIC->BindAction(BasicIA_List[int(EWeaponActionType::AttackDirection)], ETriggerEvent::Triggered, this, &UPlayerWeaponComponent::OnWeaponAttackDirection);
+	
 	EIC->BindAction(BasicIA_List[int(EWeaponActionType::Change)], ETriggerEvent::Started, this, &UPlayerWeaponComponent::OnChangeWeapon); 
 }
 
@@ -73,9 +76,7 @@ void UPlayerWeaponComponent::OnWeaponBasicSkillEnd(const FInputActionValue& Valu
 { 
 	AttackDirection.Normalize(); 
 	CurrentWeapon->SetMouseDirection(AttackDirection); 
-
-	GEngine->AddOnScreenDebugMessage(-1, 5, FColor::Red, FString::Printf(TEXT("%f %f"), AttackDirection.X, AttackDirection.Y));
-}
+} 
 
 void UPlayerWeaponComponent::OnChangeWeapon(const FInputActionValue& Value)
 { 

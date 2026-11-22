@@ -1,12 +1,12 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 
-#include "WeaponBase.h" 
+#include "PlayerWeaponBase.h" 
 
 #include "../../Character/Player/MainPlayer.h" 
 #include "../../Character/Player/Animation/AI_Player.h" 
 
-AWeaponBase::AWeaponBase()
+APlayerWeaponBase::APlayerWeaponBase()
 {
 	PrimaryActorTick.bCanEverTick = true;
 
@@ -22,29 +22,29 @@ AWeaponBase::AWeaponBase()
 	CombinationSkillData_List.Add({}); 
 }
 
-void AWeaponBase::BeginPlay()
+void APlayerWeaponBase::BeginPlay()
 {
 	Super::BeginPlay();
 	
-	BasicSkill_List[0].BindUObject(this, &AWeaponBase::Basic_1); 
-	BasicSkill_List[1].BindUObject(this, &AWeaponBase::Basic_2); 
-	BasicSkill_List[2].BindUObject(this, &AWeaponBase::Basic_3); 
+	BasicSkill_List[0].BindUObject(this, &APlayerWeaponBase::Basic_1); 
+	BasicSkill_List[1].BindUObject(this, &APlayerWeaponBase::Basic_2); 
+	BasicSkill_List[2].BindUObject(this, &APlayerWeaponBase::Basic_3); 
 	
-	CombinationSkillData_List[0].CombinationSkillDelegate.BindUObject(this, &AWeaponBase::Combination_6); 
-	CombinationSkillData_List[1].CombinationSkillDelegate.BindUObject(this, &AWeaponBase::Combination_5); 
-	CombinationSkillData_List[2].CombinationSkillDelegate.BindUObject(this, &AWeaponBase::Combination_4); 
-	CombinationSkillData_List[3].CombinationSkillDelegate.BindUObject(this, &AWeaponBase::Combination_3); 
-	CombinationSkillData_List[4].CombinationSkillDelegate.BindUObject(this, &AWeaponBase::Combination_2); 
-	CombinationSkillData_List[5].CombinationSkillDelegate.BindUObject(this, &AWeaponBase::Combination_1); 
+	CombinationSkillData_List[0].CombinationSkillDelegate.BindUObject(this, &APlayerWeaponBase::Combination_6); 
+	CombinationSkillData_List[1].CombinationSkillDelegate.BindUObject(this, &APlayerWeaponBase::Combination_5); 
+	CombinationSkillData_List[2].CombinationSkillDelegate.BindUObject(this, &APlayerWeaponBase::Combination_4); 
+	CombinationSkillData_List[3].CombinationSkillDelegate.BindUObject(this, &APlayerWeaponBase::Combination_3); 
+	CombinationSkillData_List[4].CombinationSkillDelegate.BindUObject(this, &APlayerWeaponBase::Combination_2); 
+	CombinationSkillData_List[5].CombinationSkillDelegate.BindUObject(this, &APlayerWeaponBase::Combination_1); 
 }
 
-void AWeaponBase::Tick(float DeltaTime)
+void APlayerWeaponBase::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
 }
 
-void AWeaponBase::TryCombinationSkill(int& Mana, int& Combination)
+void APlayerWeaponBase::TryCombinationSkill(int& Mana, int& Combination)
 { 
 	for (auto& A : CombinationSkillData_List) 
 	{ 
@@ -65,12 +65,12 @@ void AWeaponBase::TryCombinationSkill(int& Mana, int& Combination)
 		{
 			BasicSkill_List[i].Execute(); 
 			
-			
 			Combination &= 0b111000; 
 
 			if (auto AI = Player->GetAnimInstance<UAI_Player>())
 			{ 
 				AI->SetAttackDirection(AttackDirection); 
+				AI->SetAttackState(true); 
 			}
 			
 			break; 

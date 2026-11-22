@@ -15,22 +15,25 @@ public:
 	virtual void NativeInitializeAnimation() override;
 	virtual void NativeUpdateAnimation(float DeltaSeconds) override;
 
-	void SetAttackDirection(FVector2D Value) { AttackDirection = Value; }
+	void SetAttackDirection(FVector2D Value) { AttackDirection = Value; } 
+	void SetAttackState(bool Value) { bAttack = Value; } 
 
 private: 
 	UPROPERTY() 
 	class AMainPlayer* Player; 
 
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = true))
+	UPROPERTY(BlueprintReadOnly, meta = (AllowPrivateAccess = true))
 	FVector Velocity; 
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = true))
+	UPROPERTY(BlueprintReadOnly, meta = (AllowPrivateAccess = true))
 	float Speed; 
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = true))
+	UPROPERTY(BlueprintReadOnly, meta = (AllowPrivateAccess = true))
 	float Direction; 
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = true))
+	UPROPERTY(BlueprintReadOnly, meta = (AllowPrivateAccess = true))
 	bool bFalling; 
 
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = true))
+	UPROPERTY(BlueprintReadOnly, meta = (AllowPrivateAccess = true))
+	bool bAttack; 
+	UPROPERTY(BlueprintReadOnly, meta = (AllowPrivateAccess = true))
 	FVector2D AttackDirection; 
 	
 }; 

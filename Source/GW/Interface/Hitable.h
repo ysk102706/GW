@@ -12,8 +12,11 @@ struct FAttackInfo
 	GENERATED_BODY() 
 
 public: 
-	UPROPERTY(EditAnywhere) 
 	float Damage; 
+
+	FAttackInfo() {} 
+	FAttackInfo(float _Damage)
+		: Damage(_Damage) {} 
 
 };
 

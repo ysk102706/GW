@@ -12,7 +12,7 @@
 #include "EnhancedInputComponent.h" 
 #include "../../../Utility/EnumUtility.h" 
 
-#include "../../../Actor/Weapon/WeaponBase.h" 
+#include "../../../Actor/Weapon/PlayerWeaponBase.h" 
 
 UPlayerSkillComponent::UPlayerSkillComponent()
 {
@@ -217,6 +217,7 @@ void UPlayerSkillComponent::StartSkillCombination()
 
 void UPlayerSkillComponent::ExecuteSkill()
 { 
+	Player->WeaponComponent->BasicSkillForceEnd(); 
 	Player->WeaponComponent->GetWeapon()->TryCombinationSkill(CondensedMana, SkillCombinationData); 
 
 	bActiveSkillCombination = false; 

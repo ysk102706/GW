@@ -118,7 +118,7 @@ UENUM(BlueprintType)
 enum class EWeaponType : uint8
 { 
 	Sword, 
-	ManaCore 
+	PlayerManaCore 
 }; 
 
 UENUM(BlueprintType)

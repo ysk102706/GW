@@ -10,6 +10,8 @@ void UAN_PlayerAttackEnd::Notify(USkeletalMeshComponent* MeshComp, UAnimSequence
 { 
 	if (auto Player = Cast<AMainPlayer>(MeshComp->GetOwner()))
 	{ 
-		Player->GetAnimInstance<UAI_Player>()->SetAttackDirection(FVector2D(0)); 
+		auto AI = Player->GetAnimInstance<UAI_Player>(); 
+		AI->SetAttackDirection(FVector2D(0)); 
+		AI->SetAttackState(false); 
 	}
 }

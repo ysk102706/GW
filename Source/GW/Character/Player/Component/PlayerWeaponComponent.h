@@ -19,7 +19,9 @@ public:
 	virtual void BeginPlay() override;
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 
-	class AWeaponBase* GetWeapon() { return CurrentWeapon; } 
+	class APlayerWeaponBase* GetWeapon() { return CurrentWeapon; } 
+
+	void BasicSkillForceEnd() { OnWeaponBasicSkillEnd(FInputActionValue()); }
 
 protected:
 	virtual void InputSetup(class UEnhancedInputComponent* EIC) override;
@@ -31,12 +33,12 @@ private:
 	void OnChangeWeapon(const FInputActionValue& Value); 
 
 	UPROPERTY(EditAnywhere) 
-	TArray<TSubclassOf<class AWeaponBase>> WeaponClass_List; 
+	TArray<TSubclassOf<class APlayerWeaponBase>> WeaponClass_List; 
 	UPROPERTY() 
-	TArray<class AWeaponBase*> WeaponObject_List; 
+	TArray<class APlayerWeaponBase*> WeaponObject_List; 
 
 	UPROPERTY() 
-	class AWeaponBase* CurrentWeapon; 
+	class APlayerWeaponBase* CurrentWeapon; 
 
 	FVector2D AttackDirection; 
 
