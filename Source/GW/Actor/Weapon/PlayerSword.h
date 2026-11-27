@@ -17,6 +17,7 @@ public:
 	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaTime) override; 
 
+	virtual AActor* GetOwner_Implementation() override;
 	virtual FBladeData GetBladeData_Implementation() override; 
 	void ActiveAttack(bool Value); 
 
@@ -38,6 +39,8 @@ private:
 	UPROPERTY(EditAnywhere)
 	float Interval; 
 	float AdditionalInterval; 
+	UPROPERTY(EditAnywhere) 
+	int SampleCount; 
 
 	UPROPERTY() 
 	class USwordSystem* SwordSystem; 

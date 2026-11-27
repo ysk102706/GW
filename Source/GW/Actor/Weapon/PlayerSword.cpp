@@ -4,12 +4,14 @@
 #include "PlayerSword.h" 
 
 #include "../../SubSystem/SwordSystem.h" 
+#include "../../Character/Player/MainPlayer.h" 
 
 APlayerSword::APlayerSword()
 { 
-	Forte = 10.0f; 
-	Interval = 5.0f; 
+	Forte = 27.5f; 
+	Interval = 17.5f; 
 	AdditionalInterval = 0.0f; 
+	SampleCount = 3; 
 }
 
 void APlayerSword::BeginPlay()
@@ -26,9 +28,14 @@ void APlayerSword::Tick(float DeltaTime)
 
 }
 
+AActor* APlayerSword::GetOwner_Implementation()
+{
+	return Cast<AActor>(Player); 
+}
+
 FBladeData APlayerSword::GetBladeData_Implementation()
 { 
-	return { Forte, Interval + AdditionalInterval, GetTransform() }; 
+	return { Forte, Interval + AdditionalInterval, SampleCount, GetTransform() }; 
 }
 
 void APlayerSword::ActiveAttack(bool Value)

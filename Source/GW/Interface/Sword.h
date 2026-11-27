@@ -15,13 +15,14 @@ struct FBladeData
 
 public:
 	float Forte;
-	float Interval;
+	float Interval; 
+	int SampleCount; 
 
 	FTransform SwordTransform;
 
-	FBladeData() {} 
-	FBladeData(float _Forte, float _Interval, const FTransform& _Transform)
-		: Forte(_Forte), Interval(_Interval), SwordTransform(_Transform) {} 
+	FBladeData() = default; 
+	FBladeData(float _Forte, float _Interval, int _SampleCount, const FTransform& _Transform)
+		: Forte(_Forte), Interval(_Interval), SampleCount(_SampleCount), SwordTransform(_Transform) {}
 }; 
 
 UINTERFACE(MinimalAPI)
@@ -36,6 +37,8 @@ class GW_API ISword
 
 public:
 	UFUNCTION(BlueprintNativeEvent) 
-	FBladeData GetBladeData(); 
+	AActor* GetOwner(); 
+	UFUNCTION(BlueprintNativeEvent)
+	FBladeData GetBladeData();
 
 };
