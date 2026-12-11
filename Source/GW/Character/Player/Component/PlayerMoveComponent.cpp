@@ -20,6 +20,9 @@ void UPlayerMoveComponent::InitializeComponent()
 { 
 	Super::InitializeComponent(); 
 
+	MoveRate = 1.0f;
+	CameraRate = 1.0f;
+
 	Player->bUseControllerRotationPitch = false;
 	Player->bUseControllerRotationYaw = true;
 	Player->bUseControllerRotationRoll = false; 
@@ -87,7 +90,7 @@ void UPlayerMoveComponent::InputSetup(UEnhancedInputComponent* EIC)
 
 void UPlayerMoveComponent::OnMove(const FInputActionValue& Value)
 { 
-	MoveDir = Value.Get<FVector2D>().GetSafeNormal(); 
+	MoveDir = Value.Get<FVector2D>().GetSafeNormal() * MoveRate;
 	Player->AddMovementInput(Player->GetActorForwardVector(), MoveDir.X);
 	Player->AddMovementInput(Player->GetActorRightVector(), MoveDir.Y);
 }
@@ -101,7 +104,7 @@ void UPlayerMoveComponent::OnMoveEnd(const FInputActionValue& Value)
 
 void UPlayerMoveComponent::OnLook(const FInputActionValue& Value)
 { 
-	FVector2D V = Value.Get<FVector2D>() * 0.35f; 
+	FVector2D V = Value.Get<FVector2D>() * 0.35f * CameraRate; 
 	Player->AddControllerPitchInput(-V.Y); 
 	Player->AddControllerYawInput(V.X); 
 

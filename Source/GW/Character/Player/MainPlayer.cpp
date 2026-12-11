@@ -44,6 +44,8 @@ void AMainPlayer::SetupPlayerInputComponent(UInputComponent* PlayerInputComponen
 	
 	if (auto EIC = Cast<UEnhancedInputComponent>(PlayerInputComponent))
 	{ 
+		EInputComponent = EIC; 
+
 		InputSetupDelegate.Broadcast(EIC); 
 	}
 }

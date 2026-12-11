@@ -217,6 +217,8 @@ void UPlayerSkillComponent::StartSkillCombination()
 
 void UPlayerSkillComponent::ExecuteSkill()
 { 
+	Player->MoveComponent->SetMovementRate(1.0f, 1.0f); 
+
 	Player->WeaponComponent->BasicSkillForceEnd(); 
 	Player->WeaponComponent->GetWeapon()->TryCombinationSkill(CondensedMana, SkillCombinationData); 
 

@@ -26,6 +26,9 @@ public:
 	
 	FInputSetupDelegate InputSetupDelegate; 
 
+	UPROPERTY()
+	class UEnhancedInputComponent* EInputComponent;
+
 	UPROPERTY(EditAnywhere) 
 	class UCameraComponent* CameraComponent; 
 

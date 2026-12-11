@@ -32,8 +32,9 @@ public:
 	APlayerWeaponBase();
 	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaTime) override;
+	virtual void InputSetup() {} 
 
-	void SetPlayer(class AMainPlayer* _Player) { Player = _Player; } 
+	void SetPlayer(class AMainPlayer* _Player) { Player = _Player; InputSetup(); }
 	void SetMouseDirection(FVector2D Value) { AttackDirection = Value; } 
 
 	void TryCombinationSkill(int& Mana, int& Combination); 

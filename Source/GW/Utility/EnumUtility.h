@@ -129,3 +129,13 @@ enum class EWeaponActionType : uint8
 	Change, 
 	SwapHands 
 }; 
+
+UENUM(BlueprintType) 
+enum class ECircleType : uint8 
+{ 
+	None, 
+	Substance, 
+	Enforce, 
+	Change, 
+	Grant
+};

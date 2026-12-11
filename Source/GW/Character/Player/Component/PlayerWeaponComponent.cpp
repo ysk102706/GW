@@ -10,6 +10,7 @@
 
 #include "../MainPlayer.h" 
 #include "PlayerSkillComponent.h" 
+#include "PlayerMoveComponent.h" 
 
 UPlayerWeaponComponent::UPlayerWeaponComponent()
 {
@@ -64,6 +65,7 @@ void UPlayerWeaponComponent::OnWeaponBasicSkillStart(const FInputActionValue& Va
 	Player->SkillComponent->ActiveWeaponBasicSkill(1 << int(V)); 
 
 	AttackDirection = FVector2D(0); 
+	Player->MoveComponent->SetMovementRate(1.0f, 0.35f); 
 }
 
 void UPlayerWeaponComponent::OnWeaponAttackDirection(const FInputActionValue& Value)
@@ -76,11 +78,17 @@ void UPlayerWeaponComponent::OnWeaponBasicSkillEnd(const FInputActionValue& Valu
 { 
 	AttackDirection.Normalize(); 
 	CurrentWeapon->SetMouseDirection(AttackDirection); 
+
+	Player->MoveComponent->SetMovementRate(1.0f, 1.0f);
 } 
 
 void UPlayerWeaponComponent::OnChangeWeapon(const FInputActionValue& Value)
 { 
 	float V = Value.Get<float>(); 
+	if (V >= WeaponObject_List.Num()) return; 
+
 	CurrentWeapon = WeaponObject_List[int(V)]; 
+
+	GEngine->AddOnScreenDebugMessage(-1, 5, FColor::Red, CurrentWeapon->GetActorLabel()); 
 }
 
