@@ -25,7 +25,7 @@ public:
 
 	void LaunchPlayer(FVector Dir, float Power, float HoldTime); 
 
-	void SetMovementRate(float _MoveRate, float _CameraRate) { MoveRate = _MoveRate, CameraRate = _CameraRate; }
+	void SetMovementRate(float _MoveRate, float _CameraRate) { MoveRateTarget = _MoveRate, CameraRateTarget = _CameraRate; }
 
 protected: 
 	virtual void InputSetup(class UEnhancedInputComponent* EIC) override;
@@ -42,8 +42,10 @@ private:
 
 	void PrintMoveState(); 
 
-	float MoveRate;
-	float CameraRate;
+	float MoveRate; 
+	float MoveRateTarget; 
+	float CameraRate; 
+	float CameraRateTarget; 
 
 	FVector2D MoveDir; 
 	EMoveState MoveState; 

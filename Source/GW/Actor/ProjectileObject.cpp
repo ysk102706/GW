@@ -8,7 +8,8 @@
 
 AProjectileObject::AProjectileObject()
 {
- 	PrimaryActorTick.bCanEverTick = false;
+	PrimaryActorTick.bCanEverTick = true;
+	PrimaryActorTick.bStartWithTickEnabled = false;
 
 	MovementComponent = CreateDefaultSubobject<UProjectileMovementComponent>(TEXT("MovementComponent")); 
 	MovementComponent->ProjectileGravityScale = 0.0f; 
@@ -40,6 +41,8 @@ void AProjectileObject::Tick(float DeltaTime)
 
 	DrawDebugLine(GetWorld(), LastLocation, GetActorLocation(), FColor::Green, false, 9999.0f);
 
+	LastLocation = GetActorLocation(); 
+
 	for (auto Hit : Hit_List)
 	{
 		if (auto Actor = Hit.GetActor())
@@ -54,17 +57,22 @@ void AProjectileObject::Tick(float DeltaTime)
 				CQP.AddIgnoredActor(Actor);
 			}
 		}
-	}
+	} 
 }
 
-void AProjectileObject::DelayShot(AActor* Caster, float Time, FVector Direction, float Speed)
+void AProjectileObject::DelayShot(AActor* Caster, float _Time, FVector _Direction, float _Speed)
 { 
 	CQP = FCollisionQueryParams(); 
 	CQP.AddIgnoredActor(Caster); 
 
+	Time = _Time; 
+	Direction = _Direction; 
+	Speed = _Speed; 
+
 	GetWorld()->GetTimerManager().SetTimer(ShotTimerHandle, [&]()
 		{ 
 			PrimaryActorTick.bCanEverTick = true; 
+			SetActorTickEnabled(true); 
 
 			LastLocation = GetActorLocation(); 
 			MovementComponent->Velocity = Direction * Speed; 

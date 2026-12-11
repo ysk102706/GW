@@ -65,7 +65,7 @@ void UPlayerWeaponComponent::OnWeaponBasicSkillStart(const FInputActionValue& Va
 	Player->SkillComponent->ActiveWeaponBasicSkill(1 << int(V)); 
 
 	AttackDirection = FVector2D(0); 
-	Player->MoveComponent->SetMovementRate(1.0f, 0.35f); 
+	Player->MoveComponent->SetMovementRate(1.0f, 0.1f); 
 }
 
 void UPlayerWeaponComponent::OnWeaponAttackDirection(const FInputActionValue& Value)

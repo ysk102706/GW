@@ -16,7 +16,7 @@ UMagicRank0::UMagicRank0()
 		ProjectileTest = ProjectileBP.Class;
 	} 
 
-	ConstructorHelpers::FClassFinder<AProjectileObject> BeamBP(TEXT("/Game/Blueprint/Magic/BP_BeamObject"));
+	ConstructorHelpers::FClassFinder<ABeamObject> BeamBP(TEXT("/Game/Blueprint/Magic/BP_BeamObject"));
 	if (BeamBP.Succeeded())
 	{ 
 		BeamTest = BeamBP.Class;
@@ -44,17 +44,19 @@ bool UMagicRank0::CircleNone(ACharacterBase* Caster, const FMagicData& Data)
 void UMagicRank0::ManaBullet(ACharacterBase* Caster, const FMagicData& Data)
 { 
 	auto World = Caster->GetWorld(); 
-	FTransform T = Caster->GetActorTransform(); 
-	auto Projectile = Cast<AProjectileObject>(World->SpawnActor(ProjectileTest, &T)); 
+	FVector Location = Caster->GetActorLocation() + FVector(0, 0, 90.0f); 
+	FRotator Rotation = Data.Direction.Rotation(); 
+	auto Projectile = Cast<AProjectileObject>(World->SpawnActor(ProjectileTest, &Location, &Rotation)); 
 	Projectile->DelayShot(Caster, 1.0f, Data.Direction, 5000.0f); 
 } 
 
 void UMagicRank0::ManaBarrier(ACharacterBase* Caster, const FMagicData& Data)
 { 
 	auto World = Caster->GetWorld();
-	FTransform T = Caster->GetActorTransform();
-	auto Beam = Cast<ABeamObject>(World->SpawnActor(ProjectileTest, &T));
-	Beam->StartAttack(Caster, Data.Direction, 100.0f, 5.0f, 0.2f);
+	FVector Location = Caster->GetActorLocation() + FVector(0, 0, 90.0f);
+	FRotator Rotation = Data.Direction.Rotation();
+	auto Beam = Cast<ABeamObject>(World->SpawnActor(BeamTest, &Location, &Rotation));
+	Beam->StartAttack(Caster, Data.Direction, 1000.0f, 5.0f, 0.2f);
 }
 
 void UMagicRank0::AbsoluteArea(ACharacterBase* Caster, const FMagicData& Data)

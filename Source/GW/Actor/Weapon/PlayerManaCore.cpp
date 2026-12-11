@@ -35,6 +35,7 @@ void APlayerManaCore::InputSetup()
 	if (auto EIC = Cast<UEnhancedInputComponent>(Player->EInputComponent))
 	{
 		EIC->BindAction(IA_CastMagic, ETriggerEvent::Started, this, &APlayerManaCore::OnCastMagic);
+		EIC->BindAction(IA_CastMagic, ETriggerEvent::Completed, this, &APlayerManaCore::OnCastMagicEnd);
 	}
 }
 
@@ -86,6 +87,13 @@ void APlayerManaCore::OnCastMagic(const FInputActionValue& Value)
 	if (CastStep > 1) CastEnd(); 
 }
 
+void APlayerManaCore::OnCastMagicEnd(const FInputActionValue& Value)
+{ 
+	if (CastStep < 2) return; 
+
+	Player->RemoveIMC(IMC_CastMagic); 
+}
+
 void APlayerManaCore::CastStart()
 { 
 	GEngine->AddOnScreenDebugMessage(-1, 5, FColor::Red, TEXT("Cast Start")); 
@@ -98,8 +106,6 @@ void APlayerManaCore::CastStart()
 void APlayerManaCore::CastEnd()
 { 
 	GEngine->AddOnScreenDebugMessage(-1, 5, FColor::Red, TEXT("Cast End")); 
-
-	Player->RemoveIMC(IMC_CastMagic); 
 
 	MagicData.Direction = Player->CameraComponent->GetForwardVector(); 
 	MagicData.Elemental = Player->StatComponent->CoreElemental; 

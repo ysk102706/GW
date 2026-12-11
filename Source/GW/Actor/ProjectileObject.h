@@ -17,7 +17,7 @@ public:
 	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 	virtual void Tick(float DeltaTime) override; 
 
-	void DelayShot(AActor* Caster, float Time, FVector Direction, float Speed); 
+	void DelayShot(AActor* Caster, float _Time, FVector _Direction, float _Speed); 
 
 private: 
 	UPROPERTY() 
@@ -31,5 +31,9 @@ private:
 
 	UPROPERTY(EditAnywhere) 
 	float Radius; 
+
+	float Time; 
+	FVector Direction; 
+	float Speed; 
 
 };

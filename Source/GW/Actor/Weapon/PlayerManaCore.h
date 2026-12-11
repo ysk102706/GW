@@ -34,6 +34,8 @@ protected:
 private: 
 	UFUNCTION() 
 	void OnCastMagic(const FInputActionValue& Value); 
+	UFUNCTION() 
+	void OnCastMagicEnd(const FInputActionValue& Value); 
 	void CastStart(); 
 	void CastEnd(); 
 

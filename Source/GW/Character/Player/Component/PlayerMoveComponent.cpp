@@ -21,7 +21,9 @@ void UPlayerMoveComponent::InitializeComponent()
 	Super::InitializeComponent(); 
 
 	MoveRate = 1.0f;
+	MoveRateTarget = 1.0f;
 	CameraRate = 1.0f;
+	CameraRateTarget = 1.0f;
 
 	Player->bUseControllerRotationPitch = false;
 	Player->bUseControllerRotationYaw = true;
@@ -59,6 +61,9 @@ void UPlayerMoveComponent::BeginPlay()
 void UPlayerMoveComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
 {
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
+
+	MoveRate = FMath::Lerp(MoveRate, MoveRateTarget, 0.25f); 
+	CameraRate = FMath::Lerp(CameraRate, CameraRateTarget, 0.25f); 
 
 	/*if (!MoveDir.IsNearlyZero())
 	{ 
