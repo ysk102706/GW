@@ -21,7 +21,9 @@ public:
 private: 
 	UPROPERTY() 
 	class AMainPlayer* Player; 
-
+	
+	UPROPERTY(BlueprintReadOnly, meta = (AllowPrivateAccess = true))
+	bool bMove;
 	UPROPERTY(BlueprintReadOnly, meta = (AllowPrivateAccess = true))
 	FVector Velocity; 
 	UPROPERTY(BlueprintReadOnly, meta = (AllowPrivateAccess = true))

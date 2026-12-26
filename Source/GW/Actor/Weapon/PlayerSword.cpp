@@ -5,6 +5,7 @@
 
 #include "../../SubSystem/SwordSystem.h" 
 #include "../../Character/Player/MainPlayer.h" 
+#include "../../Character/Player/Animation/AI_Player.h" 
 
 APlayerSword::APlayerSword()
 { 
@@ -45,7 +46,9 @@ void APlayerSword::ActiveAttack(bool Value)
 }
 
 void APlayerSword::Basic_1()
-{
+{ 
+	bool bMove = Player->GetLastMovementInputVector().IsNearlyZero();
+	Player->GetAnimInstance<UAI_Player>()->Montage_Play(bMove ? AM_AttackTest : AM_AttackMoveTest);
 }
 
 void APlayerSword::Basic_2()

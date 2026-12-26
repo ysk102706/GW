@@ -101,12 +101,11 @@ struct FBladeClashQuadPerFrame
 
 public: 
 	FSwordHandle SwordHandle; 
-	FBladeClashQuad Quad1; 
-	FBladeClashQuad Quad2;
+	FBladeClashQuad Quad; 
 
 	FBladeClashQuadPerFrame() = default; 
-	FBladeClashQuadPerFrame(const FSwordHandle& Handle, const FBladeData& Pre, const FBladeData& Mid, const FBladeData& Cur) 
-		: SwordHandle(Handle), Quad1(Pre, Mid), Quad2(Mid, Cur) {} 
+	FBladeClashQuadPerFrame(const FSwordHandle& Handle, const FBladeData& Pre, const FBladeData& Cur) 
+		: SwordHandle(Handle), Quad(Pre, Cur) {} 
 
 }; 
 

@@ -12,6 +12,9 @@
 #include "PlayerSkillComponent.h" 
 #include "PlayerMoveComponent.h" 
 
+#include "Materials/MaterialParameterCollection.h"
+#include "Materials/MaterialParameterCollectionInstance.h" 
+
 UPlayerWeaponComponent::UPlayerWeaponComponent()
 {
 	PrimaryComponentTick.bCanEverTick = true;
@@ -64,14 +67,20 @@ void UPlayerWeaponComponent::OnWeaponBasicSkillStart(const FInputActionValue& Va
 	float V = Value.Get<float>(); 
 	Player->SkillComponent->ActiveWeaponBasicSkill(1 << int(V)); 
 
-	AttackDirection = FVector2D(0); 
 	Player->MoveComponent->SetMovementRate(1.0f, 0.1f); 
 }
 
 void UPlayerWeaponComponent::OnWeaponAttackDirection(const FInputActionValue& Value)
 { 
 	FVector2D V = Value.Get<FVector2D>(); 
-	AttackDirection += V; 
+	AttackDirection -= V * AttackDirectionRate; 
+
+	if (AttackDirection.SquaredLength() > 1) AttackDirection.Normalize(); 
+
+	if (auto* Instance = GetWorld()->GetParameterCollectionInstance(MPC)) 
+	{ 
+		Instance->SetVectorParameterValue(TEXT("Direction"), FLinearColor(AttackDirection.X, AttackDirection.Y, 0.0f, 0.0f)); 
+	} 
 }
 
 void UPlayerWeaponComponent::OnWeaponBasicSkillEnd(const FInputActionValue& Value)

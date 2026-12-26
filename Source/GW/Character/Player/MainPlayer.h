@@ -41,5 +41,6 @@ public:
 
 private: 
 	class UEnhancedInputLocalPlayerSubsystem* GetSubsystem(); 
+
 	
 };

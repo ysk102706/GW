@@ -46,4 +46,9 @@ private:
 	class USwordSystem* SwordSystem; 
 	FSwordHandle SwordHandle; 
 
+	UPROPERTY(EditAnywhere) 
+	class UAnimMontage* AM_AttackTest; 
+	UPROPERTY(EditAnywhere) 
+	class UAnimMontage* AM_AttackMoveTest; 
+
 };

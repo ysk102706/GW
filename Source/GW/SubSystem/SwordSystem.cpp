@@ -31,11 +31,9 @@ void USwordSystem::Tick(float DeltaTime)
 		
 		FCollisionShape Shape = FCollisionShape::MakeSphere(LastData.Interval); 
 
-		AttackCheck(LastData, MidData.SwordTransform, Shape, Sword_List[Handle].CQP); 
-		AttackCheck(MidData, CurData.SwordTransform, Shape, Sword_List[Handle].CQP); 
+		AttackCheck(LastData, CurData.SwordTransform, Shape, Sword_List[Handle].CQP); 
 
-		//ClashQuad_List.Add(FBladeClashQuadPerFrame(Handle, LastData, MidData, CurData)); 
-		ClashQuad_List.Add(FBladeClashQuadPerFrame(Handle, LastData, CurData, CurData)); 
+		ClashQuad_List.Add(FBladeClashQuadPerFrame(Handle, LastData, CurData)); 
 
 		LastData = CurData; 
 	} 
@@ -131,7 +129,7 @@ void USwordSystem::ClashCheck()
 		{
 			auto& B = ClashQuad_List[j]; 
 
-			if (GJKCheck(A.Quad1, B.Quad1))
+			if (GJKCheck(A.Quad, B.Quad))
 			{ 
 				DeactiveSword(A.SwordHandle); 
 				DeactiveSword(B.SwordHandle); 
@@ -139,14 +137,6 @@ void USwordSystem::ClashCheck()
 				GEngine->AddOnScreenDebugMessage(-1, 5, FColor::Red, TEXT("Clash")); 
 
 				continue; 
-			} 
-
-			if (GJKCheck(A.Quad2, B.Quad2))
-			{
-				DeactiveSword(A.SwordHandle);
-				DeactiveSword(B.SwordHandle);
-
-				GEngine->AddOnScreenDebugMessage(-1, 5, FColor::Red, TEXT("Clash")); 
 			} 
 		}
 	} 

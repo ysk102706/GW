@@ -41,5 +41,10 @@ private:
 	class APlayerWeaponBase* CurrentWeapon; 
 
 	FVector2D AttackDirection; 
+	UPROPERTY(EditAnywhere) 
+	float AttackDirectionRate; 
+
+	UPROPERTY(EditAnywhere) 
+	class UMaterialParameterCollection* MPC;
 
 };

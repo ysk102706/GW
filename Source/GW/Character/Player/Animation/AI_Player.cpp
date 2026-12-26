@@ -18,6 +18,8 @@ void UAI_Player::NativeUpdateAnimation(float DeltaSeconds)
 
 	if (!Player->IsValidLowLevelFast()) return; 
 
+	bMove = Player->GetLastMovementInputVector().IsNearlyZero();
+	
 	auto MovementComponent = Player->GetMovementComponent(); 
 	Velocity = MovementComponent->Velocity;
 	Speed = Velocity.Size2D(); 
